@@ -38,15 +38,15 @@
 
 <!-- haunt:start -->
 <p align="center">
-  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-336%20days-E8631C?style=for-the-badge">
-  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%96%20Moon-78%25%20lit-5A3A7A?style=for-the-badge">
-  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-75%25-2F6A3A?style=for-the-badge">
+  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-335%20days-E8631C?style=for-the-badge">
+  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%97%20Moon-68%25%20lit-5A3A7A?style=for-the-badge">
+  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-46%25-2F6A3A?style=for-the-badge">
 </p>
 
-| 🔮 Haunting forecast for 2026-11-29 | |
+| 🔮 Haunting forecast for 2026-11-30 | |
 | --- | --- |
-| Moon | 🌖 Waning gibbous |
-| Weather | 🍂 Gusty, leaves everywhere |
+| Moon | 🌗 Last quarter |
+| Weather | ⛈️ Distant thunder |
 | Household cats | very suspicious |
 | Candy supply | guarded by a toddler |
 <!-- haunt:end -->
@@ -66,7 +66,7 @@
 > **Bogeyman's Trick book** 🕷️.
 
 <!-- tip:start -->
-> 🕯️ **Boo field tip of the day:** A puff of Slumber Mist hides you as well as sending people to dreamland.
+> 🕯️ **Boo field tip of the day:** Doors block sight. Close one behind you and you buy yourself a moment.
 <!-- tip:end -->
 
 ## 🎮 Play
