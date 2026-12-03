@@ -654,7 +654,7 @@ export class NPC {
     this.body.root.position.y = this.rootY;
     this.body.root.rotation.y = this.heading;
     const seated = this.state === 'routine' && this.timer >= 0 && this.activity?.seatY != null && pose !== 'sleep';
-    this.body.update(dt, this.speed > 0.05 && (pose === 'walk' || pose === 'run') ? pose : pose === 'walk' || pose === 'run' ? 'stand' : pose, this.speed, this.headYaw, this.headPitch, time, seated || (this.state === 'converse' && false));
+    this.body.update(dt, this.speed > 0.05 && (pose === 'walk' || pose === 'run') ? pose : pose === 'walk' || pose === 'run' ? 'stand' : pose, this.speed, this.headYaw, this.headPitch, time, seated);
     this.updateCone(time);
   }
 

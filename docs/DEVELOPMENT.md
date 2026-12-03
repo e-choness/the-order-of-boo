@@ -25,6 +25,27 @@ npm run preview
 
 Node **24+** (Node **26** recommended — see `.nvmrc`). Play with keyboard and mouse in a desktop browser.
 
+### Smoke test
+
+`scripts/smoke-test.mjs` checks a production build in headless Chromium with software WebGL
+(SwiftShader), so it needs no GPU. It validates every level's data (`/#validate`), plays each
+mission for a minute of simulated wandering in a fresh browser, and checks a few regressions
+(treats leave the hand when a pet is befriended, game timers stop when a mission ends,
+restarting from the results screen, quitting to the menu). Run it in the official Playwright image:
+
+```bash
+npm run build
+docker run --rm --ipc=host --ulimit core=1 --memory=8g -v "$PWD:/src:ro" \
+  mcr.microsoft.com/playwright:v1.65.2-noble bash -c \
+  "mkdir /t && cd /t && npm init -y >/dev/null && npm i playwright@1.65.2 && cp /src/scripts/smoke-test.mjs . && node smoke-test.mjs /src/dist"
+```
+
+`SMOKE_SECONDS` sets the simulated time per mission (default 60). `SMOKE_LEVELS` takes a comma-separated
+list of level ids. Ravensworth, the largest house, uses up SwiftShader's memory in headless Chromium,
+so it is skipped by default; its data is still checked by `/#validate`. Use `SMOKE_LEVELS=all` to
+include it on a machine with more headroom. `--ulimit core=1` stops a crashed browser from writing
+multi-gigabyte core dumps (on Windows, WSL collects them under `%LOCALAPPDATA%\Temp\wsl-crashes`).
+
 ## Design pillars
 
 | Pillar | How it shows up |

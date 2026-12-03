@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import type { Game } from './game';
 import { audio } from '../core/audio';
+import { disposeObject } from '../core/dispose';
 import type { SightToy } from './interact';
 import { F } from '../world/physics';
 import { possessPumpkin } from './interact';
@@ -126,7 +127,7 @@ export class Abilities {
 
     if (this.active === 'fade') {
       this.activeTime -= dt;
-      g.renderer.stealth.set('uInvisible', Math.min(1, this.activeTime * 2, 1));
+      g.renderer.stealth.set('uInvisible', Math.min(1, this.activeTime * 2));
       if (Math.random() < dt * 30) g.fx.glitter.emit({ pos: g.player.chest.add(new THREE.Vector3((Math.random() - 0.5) * 0.4, 0, (Math.random() - 0.5) * 0.4)), vel: new THREE.Vector3(0, 0.3, 0), life: [0.5, 1], size: [0.02, 0.04], color: [0xbff6ff, 0xffffff, 0x9dff7a] });
       if (this.activeTime <= 0) this.endActive();
     } else if (this.active === 'possess') {
@@ -477,6 +478,7 @@ export class Abilities {
         if (b.t > 6) {
           g.fx.burst(b.mesh.position, [0x9dff7a, 0xffffff], 20, 1);
           g.scene.remove(b.mesh);
+          disposeObject(b.mesh);
           this.wisps.splice(i, 1);
         }
       }

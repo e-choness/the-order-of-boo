@@ -11,7 +11,8 @@ function canvas(w: number, h = w) {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
-  return [c, c.getContext('2d')!] as const;
+  // drawn once on the CPU (noise() reads pixels back), then uploaded: keep it CPU-backed
+  return [c, c.getContext('2d', { willReadFrequently: true })!] as const;
 }
 
 function finish(c: HTMLCanvasElement, key: string, repeat = 1) {

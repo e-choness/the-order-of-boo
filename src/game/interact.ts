@@ -8,6 +8,7 @@ import { makeProp, kitScale } from '../world/props';
 import { paperTexture } from '../world/textures';
 import { F } from '../world/physics';
 import { audio } from '../core/audio';
+import { disposeObject } from '../core/dispose';
 import type { LightSource } from '../world/lights';
 import type { Door } from '../world/house';
 import type { NPC } from './npc';
@@ -146,10 +147,7 @@ export class ContainerClue extends Interactable {
       const s = c.source as Extract<ClueDef['source'], { kind: 'container' }>;
       let obj: THREE.Object3D | undefined;
       if (s.model) obj = s.model.startsWith('special/') ? specialModel(s.model) : makeProp({ m: s.model, x: 0, z: 0 });
-      window.setTimeout(() => {
-        if (g.ended) return;
-        g.ui.inspect({ title: c.title, text: s.inspect, object: obj, category: c.category }, () => g.foundClue(c));
-      }, 350);
+      g.after(0.35, () => g.ui.inspect({ title: c.title, text: s.inspect, object: obj, category: c.category }, () => g.foundClue(c)));
     } else {
       g.toast(['Nothing but socks and candy wrappers.', 'Just spare batteries and a fake moustache.', 'Empty — unless you count three dead spiders.'][(Math.random() * 3) | 0], 'muted');
     }
@@ -474,7 +472,7 @@ export class Throwable extends Interactable {
       pos: at.clone(),
       kind: 'broken',
       fix: () => {
-        for (const s of this.shards) g.scene.remove(s);
+        for (const s of this.shards) { g.scene.remove(s); disposeObject(s); }
         this.shards = [];
         g.removeDisturbed(d);
       },
@@ -511,7 +509,7 @@ export class Throwable extends Interactable {
 export class PetTalk extends Interactable {
   constructor(public npc: NPC) { super(); this.radius = 0.45; }
   prompt(g: Game) {
-    if (!this.npc.def.talk || this.npc.state === 'alert' || this.npc.state === 'stunned') return null;
+    if (!this.npc.def.talk || this.npc.state === 'alert' || this.npc.state === 'stunned' || g.isChatting()) return null;
     if (g.carrying?.def.kind === 'treat' && this.npc.def.treat && !this.npc.befriended) return `Offer the treat to ${this.npc.name}`;
     return this.npc.talkedTo ? `Chat with ${this.npc.name} again` : `Whisper to ${this.npc.name}`;
   }
@@ -528,8 +526,8 @@ export class PetTalk extends Interactable {
 
 export class SleepListen extends Interactable {
   constructor(public npc: NPC, public clue: ClueDef) { super(); this.radius = 0.6; }
-  prompt() {
-    return this.npc.state === 'sleep' ? `Listen to ${this.npc.name} sleep-talk` : null;
+  prompt(g: Game) {
+    return this.npc.state === 'sleep' && !g.isChatting() ? `Listen to ${this.npc.name} sleep-talk` : null;
   }
   use(g: Game) { g.listenSleep(this.npc, this.clue); }
   syncPos() { this.pos.copy(this.npc.body.headWorld()); }

@@ -52,6 +52,8 @@ export class App {
   private loadout: AbilityId[] = ['fade', 'sight'];
   private clickToPlay: HTMLElement | null = null;
   private fadeEl: HTMLElement;
+  /** results-screen jingle + menu music, cancelled if a new mission starts first */
+  private resultTimers: number[] = [];
 
   constructor(root: HTMLElement) {
     this.renderer = new Renderer(root);
@@ -339,6 +341,7 @@ export class App {
     // ask for pointer lock while we still have the click gesture
     this.input.lock();
     this.showLoading('Drifting down the chimney…', 0.02);
+    this.clearResultTimers();
     audio.music.stop();
     this.disposeGame();
     const game = new Game(l, this.renderer, this.input, this.overlays, this.hud, {
@@ -351,9 +354,15 @@ export class App {
       await game.load((p, label) => this.setLoading(p, label));
     } catch (e) {
       console.error(e);
+      // back to a working menu rather than a half-built mission
+      if (this.game === game) this.disposeGame();
+      this.input.unlock();
+      this.renderer.setScene(this.menuLevel!.scene, this.menuCam);
       this.showTitle();
       return;
     }
+    // the player quit or restarted while this mission was still loading
+    if (this.game !== game) return;
     this.hud.clear();
     this.hud.setup(game);
     this.hud.show(true);
@@ -376,6 +385,11 @@ export class App {
     });
     this.ui.append(el);
     this.clickToPlay = el;
+  }
+
+  private clearResultTimers() {
+    for (const t of this.resultTimers) clearTimeout(t);
+    this.resultTimers = [];
   }
 
   private disposeGame() {
@@ -563,8 +577,11 @@ export class App {
       recordMission(def.id, { completed: true, bestEnding: ending as 'promotion', bestRank: stars, bestTime: r.time, ghost });
     } else recordMission(def.id, { completed: false, bestRank: 0 });
     audio.music.stop();
-    window.setTimeout(() => audio.play(ending === 'promotion' ? 'music/win' : ending === 'recognition' ? 'music/partial' : ending === 'caught' ? 'music/caught' : 'music/lose', { bus: 'music', volume: 0.7, vary: 0 }), 300);
-    window.setTimeout(() => audio.music.play('toccata'), 4500);
+    this.clearResultTimers();
+    this.resultTimers.push(
+      window.setTimeout(() => audio.play(ending === 'promotion' ? 'music/win' : ending === 'recognition' ? 'music/partial' : ending === 'caught' ? 'music/caught' : 'music/lose', { bus: 'music', volume: 0.7, vary: 0 }), 300),
+      window.setTimeout(() => audio.music.play('toccata'), 4500),
+    );
 
     const medals: string[] = [];
     if (ghost) medals.push('🌫️ Truly Invisible — never spotted');

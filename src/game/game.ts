@@ -19,6 +19,7 @@ import {
   LampSwitch, NoteClue, PetTalk, SightToy, SleepListen, Throwable,
 } from './interact';
 import { preloadModels } from '../core/assets';
+import { disposeObject } from '../core/dispose';
 
 export interface GameUI {
   inspect(d: { title: string; text: string; object?: THREE.Object3D; category: string }, onClose: () => void): void;
@@ -98,6 +99,10 @@ export class Game implements GameCtx {
   private boxSince = 0;
   private moonStrength = 0.35;
   private lastChime = -1;
+  /** game-time callbacks: they pause with the game and are dropped when the mission ends */
+  private timers: { at: number; f: () => void }[] = [];
+  /** a pet chat or sleep-talk is playing until this time */
+  private chatUntil = 0;
 
   constructor(
     public def: LevelDef,
@@ -203,7 +208,7 @@ export class Game implements GameCtx {
 
   subtitle(npc: NPC | { name: string; pos?: THREE.Vector3 }, text: string, seconds?: number) {
     if (!text) return;
-    const pos = npc instanceof NPC ? npc.pos : npc.pos;
+    const pos = npc.pos;
     const d = pos ? pos.distanceTo(this.player.pos) : 0;
     const inRange = d < 12 || (this.abilities?.active === 'sight' && this.abilities.sightToy && pos && pos.distanceTo(this.abilities.sightToy.pos) < 10);
     if (!inRange) return;
@@ -235,10 +240,23 @@ export class Game implements GameCtx {
       l.toggle(true);
       audio.play('sfx/lamp_switch', { pos: l.pos, volume: 0.6 });
     } else if (f.kind === 'item') {
-      (f.ref as Disturbed).fix();
+      // the Boo may have picked the thing up (or it was already tidied) while they walked over
+      const d = f.ref as Disturbed;
+      if (!this.disturbedList.includes(d)) return;
+      d.fix();
       audio.play('sfx/cloth', { pos: f.pos, volume: 0.4 });
     }
     void npc;
+  }
+
+  /** Run `f` after `delay` seconds of game time. */
+  after(delay: number, f: () => void) {
+    this.timers.push({ at: this.time + delay, f });
+  }
+
+  /** A pet chat or sleep-talk is still playing. */
+  isChatting() {
+    return this.time < this.chatUntil;
   }
 
   disturbed() { return this.disturbedList; }
@@ -290,7 +308,7 @@ export class Game implements GameCtx {
   }
 
   foundClue(c: ClueDef) {
-    if (this.found.some((f) => f.clue.id === c.id)) return;
+    if (this.ended || this.found.some((f) => f.clue.id === c.id)) return;
     this.found.push({ clue: c, t: this.time });
     audio.play('music/clue', { bus: 'music', volume: 0.45, vary: 0 });
     this.hud.clueFound(c);
@@ -313,11 +331,12 @@ export class Game implements GameCtx {
   }
 
   talkToPet(n: NPC) {
-    if (this.humanWatching()) return;
+    if (this.humanWatching() || this.isChatting()) return;
     if (this.carrying?.def.kind === 'treat' && n.def.treat && !n.befriended) {
       const t = this.carrying;
       this.carrying = null;
-      this.scene.remove(t.mesh);
+      // the treat hangs off the camera's carry anchor, not the scene
+      t.mesh.removeFromParent();
       t.state = 'broken';
       n.befriended = true;
       n.state = 'befriended';
@@ -335,29 +354,31 @@ export class Game implements GameCtx {
     if (n.def.kind === 'cat') audio.animal('purr', n.body.headWorld(), 0.4);
     let t = 0;
     lines.forEach((line, i) => {
-      window.setTimeout(() => {
-        if (this.ended) return;
+      this.after(t, () => {
         this.hud.subtitle(n.name, line, Math.min(6, 2 + line.length * 0.045), colorFor(n.def.id));
         if (i === lines.length - 1) {
           const clue = this.def.clues.find((c) => c.source.kind === 'talk' && c.source.npc === n.def.id);
-          if (clue) window.setTimeout(() => this.foundClue(clue), 1200);
+          if (clue) this.after(1.2, () => this.foundClue(clue));
         }
-      }, t * 1000);
+      });
       t += Math.min(6, 2 + line.length * 0.045) + 0.2;
     });
+    this.chatUntil = this.time + t;
   }
 
   listenSleep(n: NPC, c: ClueDef) {
+    if (this.isChatting()) return;
     const lines = (c.source as Extract<ClueDef['source'], { kind: 'sleeptalk' }>).lines;
     let t = 0;
     lines.forEach((line, i) => {
-      window.setTimeout(() => {
-        if (this.ended || n.state !== 'sleep') return;
+      this.after(t, () => {
+        if (n.state !== 'sleep') return;
         this.hud.subtitle(`${n.name} (asleep)`, line, 3.2, colorFor(n.def.id));
-        if (i === lines.length - 1) window.setTimeout(() => this.foundClue(c), 800);
-      }, t * 1000);
+        if (i === lines.length - 1) this.after(0.8, () => this.foundClue(c));
+      });
       t += 3.3;
     });
+    this.chatUntil = this.time + t;
   }
 
   onNpcMisted(n: NPC) {
@@ -441,6 +462,13 @@ export class Game implements GameCtx {
       a.t += dt;
       a.f(Math.min(1, a.t / a.dur));
       if (a.t >= a.dur) this.anims.splice(i, 1);
+    }
+    if (this.timers.length) {
+      const due = this.timers.filter((t) => t.at <= this.time);
+      if (due.length) {
+        this.timers = this.timers.filter((t) => t.at > this.time);
+        for (const t of due) if (!this.ended) t.f();
+      }
     }
 
     const modal = this.ui.isModalOpen();
@@ -589,7 +617,7 @@ export class Game implements GameCtx {
     if (slot !== this.lastChime) {
       this.lastChime = slot;
       const n = cm >= 30 ? 1 : ((ch % 12) || 12);
-      for (let i = 0; i < Math.min(n, 12); i++) window.setTimeout(() => audio.play('sfx/bong', { volume: 0.35, rate: 0.8 }), i * 900);
+      for (let i = 0; i < Math.min(n, 12); i++) this.after(i * 0.9, () => audio.play('sfx/bong', { volume: 0.35, rate: 0.8 }));
       const left = this.def.minutes * 60 - this.time;
       if (left < this.def.minutes * 60 * 0.3) this.toast(`🕰️ ${ch % 12 || 12}:${String(cm).padStart(2, '0')} — the witching hour is getting closer!`, 'gold');
     }
@@ -656,9 +684,7 @@ export class Game implements GameCtx {
       const b = best.blocked(this);
       if (p || b) {
         this.focus = best;
-        this.focusBlocked = p ? b : b;
-        if (p && !b) this.focusBlocked = null;
-        if (!p) this.focusBlocked = b;
+        this.focusBlocked = b;
       }
     }
   }
@@ -730,22 +756,22 @@ export class Game implements GameCtx {
   private updateBoxMesh() {
     if (this.playerState.inBox) {
       if (!this.boxMesh) {
+        // built once, then shown / hidden (keeps it in the scene so dispose() frees it)
         const box = new THREE.Group();
         const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.58, 0.62), new THREE.MeshStandardMaterial({ color: 0xb0814f, roughness: 0.95 }));
         mesh.position.y = 0.29;
         const tape = new THREE.Mesh(new THREE.BoxGeometry(0.63, 0.005, 0.1), new THREE.MeshStandardMaterial({ color: 0xd8b98a }));
         tape.position.y = 0.585;
+        mesh.castShadow = tape.castShadow = true;
         box.add(mesh, tape);
         this.boxMesh = box;
         this.scene.add(box);
       }
+      this.boxMesh.visible = true;
       this.boxMesh.position.copy(this.player.pos);
       this.boxMesh.rotation.y = this.player.yaw;
-      this.boxMesh.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
-    } else if (this.boxMesh && this.boxMesh.parent) {
-      this.boxMesh.visible = true;
-      this.scene.remove(this.boxMesh);
-      this.boxMesh = null;
+    } else if (this.boxMesh) {
+      this.boxMesh.visible = false;
     }
   }
 
@@ -785,7 +811,13 @@ export class Game implements GameCtx {
     const gathered = who.every((n) => n.convoSpot && n.pos.distanceTo(n.convoSpot) < 0.6);
     if (!gathered) {
       c.t += dt;
-      if (c.t > 25) { who.forEach((n) => n.resume()); this.activeConvo = null; }
+      if (c.t > 25) {
+        // couldn't all get there (a door, a pet in the way…) — try again later rather than losing the clue
+        who.forEach((n) => n.resume());
+        this.activeConvo = null;
+        this.convoDone.delete(c.def.id);
+        this.convoNext.set(c.def.id, this.time + 40);
+      }
       return;
     }
     c.t -= dt;
@@ -846,14 +878,12 @@ export class Game implements GameCtx {
   }
 
   dispose() {
+    this.ended = true;
+    this.timers = [];
+    // free GPU resources while everything (NPCs included) is still in the scene;
+    // shared model geometry / textures simply re-upload if they are used again later
+    disposeObject(this.scene);
     for (const n of this.npcs) n.dispose();
-    // free GPU buffers (shared model geometry simply re-uploads if reused later)
-    this.scene.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.geometry) m.geometry.dispose();
-      const mats = m.material ? (Array.isArray(m.material) ? m.material : [m.material]) : [];
-      for (const mat of mats) mat.dispose();
-    });
     this.scene.clear();
   }
 }

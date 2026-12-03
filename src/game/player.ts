@@ -252,7 +252,7 @@ export class Player {
     if (ceil - top.y < BOO.height) this.crouched = true;
     this.vel.set(0, 0, 0);
     audio.play('sfx/cloth', { volume: 0.4, rate: 1.2 });
-    this.hooks.noise(this.pos, 1.2, 'step');
+    this.hooks.noise(this.pos.clone(), 1.2, 'step');
     return true;
   }
 
@@ -277,7 +277,7 @@ export class Player {
     if (fall > 0.45) {
       this.landDip = Math.min(0.18, fall * 0.12);
       const r = Math.min(9, STEP_NOISE[surface] * (0.6 + fall * 0.9));
-      this.hooks.noise(this.pos, r, 'land');
+      this.hooks.noise(this.pos.clone(), r, 'land');
       audio.play(STEP_SOUND[surface], { volume: Math.min(1, 0.4 + fall * 0.4), rate: 0.85 });
     }
   }

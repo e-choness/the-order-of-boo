@@ -18,6 +18,7 @@ import {
 } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
 import { settings, onSettings, type Quality } from './settings';
+import { setParticleViewport } from '../fx/particles';
 
 const stealthFrag = /* glsl */ `
 uniform float uTime;
@@ -226,6 +227,7 @@ export class Renderer {
     const pr = Math.min(window.devicePixelRatio, { low: 0.75, medium: 1, high: 1.5, ultra: 2 }[this.quality]);
     this.gl.setPixelRatio(pr);
     this.gl.setSize(w, h);
+    setParticleViewport(h * pr);
     this.composer.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

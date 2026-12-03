@@ -34,6 +34,13 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// gl_PointSize is in drawing-buffer pixels, so sprites scale with the render height
+// (CSS height × pixel ratio) — otherwise they'd shrink on hi-DPI screens and grow on Low quality.
+let pointScale = window.innerHeight * 0.62;
+export function setParticleViewport(drawingBufferHeight: number) {
+  pointScale = drawingBufferHeight * 0.62;
+}
+
 export interface EmitOpts {
   pos: THREE.Vector3;
   vel?: THREE.Vector3;
@@ -96,7 +103,7 @@ export class ParticleSystem {
     this.material = new THREE.ShaderMaterial({
       uniforms: {
         uMap: { value: typeof texture === 'string' ? loadTexture(`particles/${texture}.png`, false) : texture },
-        uScale: { value: window.innerHeight * 0.62 },
+        uScale: { value: pointScale },
         uBoost: { value: 1 },
       },
       vertexShader: vert,
@@ -109,7 +116,6 @@ export class ParticleSystem {
     this.points = new THREE.Points(this.geo, this.material);
     this.points.frustumCulled = false;
     this.points.renderOrder = 5;
-    window.addEventListener('resize', () => { this.material.uniforms.uScale.value = window.innerHeight * 0.62; });
   }
 
   emit(o: EmitOpts) {
@@ -149,6 +155,7 @@ export class ParticleSystem {
   }
 
   update(dt: number) {
+    this.material.uniforms.uScale.value = pointScale;
     for (let i = 0; i < this.max; i++) {
       if (this.life[i] <= 0) {
         if (this.col[i * 4 + 3] !== 0) { this.col[i * 4 + 3] = 0; this.size[i] = 0; }
