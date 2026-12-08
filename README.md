@@ -38,17 +38,17 @@
 
 <!-- haunt:start -->
 <p align="center">
-  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-328%20days-E8631C?style=for-the-badge">
-  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%98%20Moon-5%25%20lit-5A3A7A?style=for-the-badge">
-  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-85%25-2F6A3A?style=for-the-badge">
+  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-327%20days-E8631C?style=for-the-badge">
+  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%91%20Moon-1%25%20lit-5A3A7A?style=for-the-badge">
+  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-56%25-2F6A3A?style=for-the-badge">
 </p>
 
-| 🔮 Haunting forecast for 2026-12-07 | |
+| 🔮 Haunting forecast for 2026-12-08 | |
 | --- | --- |
-| Moon | 🌘 Waning crescent |
-| Weather | 🌧️ Drizzle on the windowpanes |
+| Moon | 🌑 New moon — perfect haunting darkness |
+| Weather | 🦇 Bats on the move |
 | Household cats | very suspicious |
-| Candy supply | hidden on top of the fridge |
+| Candy supply | plentiful |
 <!-- haunt:end -->
 
 <p align="center"><sub>☝️ refreshed every night at 00:13 UTC by <a href=".github/workflows/haunt-forecast.yml">a GitHub Action</a> — countdown, real moon phase, and a forecast no meteorologist would sign.</sub></p>
@@ -66,7 +66,7 @@
 > **Bogeyman's Trick book** 🕷️.
 
 <!-- tip:start -->
-> 🕯️ **Boo field tip of the day:** Old evidence can lie. Check the dates and the handwriting.
+> 🕯️ **Boo field tip of the day:** Candy bowls restore ectoplasm. The sign says “take ONE”.
 <!-- tip:end -->
 
 ## 🎮 Play
