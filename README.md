@@ -38,17 +38,17 @@
 
 <!-- haunt:start -->
 <p align="center">
-  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-323%20days-E8631C?style=for-the-badge">
-  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%92%20Moon-11%25%20lit-5A3A7A?style=for-the-badge">
-  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-61%25-2F6A3A?style=for-the-badge">
+  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-322%20days-E8631C?style=for-the-badge">
+  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%92%20Moon-18%25%20lit-5A3A7A?style=for-the-badge">
+  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-92%25-2F6A3A?style=for-the-badge">
 </p>
 
-| 🔮 Haunting forecast for 2026-12-12 | |
+| 🔮 Haunting forecast for 2026-12-13 | |
 | --- | --- |
 | Moon | 🌒 Waxing crescent |
-| Weather | 💨 Howling chimney drafts |
-| Household cats | asleep (for now) |
-| Candy supply | dangerously low |
+| Weather | 🌧️ Drizzle on the windowpanes |
+| Household cats | mildly suspicious |
+| Candy supply | plentiful |
 <!-- haunt:end -->
 
 <p align="center"><sub>☝️ refreshed every night at 00:13 UTC by <a href=".github/workflows/haunt-forecast.yml">a GitHub Action</a> — countdown, real moon phase, and a forecast no meteorologist would sign.</sub></p>
@@ -66,7 +66,7 @@
 > **Bogeyman's Trick book** 🕷️.
 
 <!-- tip:start -->
-> 🕯️ **Boo field tip of the day:** Thrown potions shatter loudly — a perfect distraction, and a mess someone must clean.
+> 🕯️ **Boo field tip of the day:** Rugs and carpets muffle your sheet-swishing. Kitchen tiles do not.
 <!-- tip:end -->
 
 ## 🎮 Play
