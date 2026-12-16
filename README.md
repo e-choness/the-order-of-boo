@@ -38,17 +38,17 @@
 
 <!-- haunt:start -->
 <p align="center">
-  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-320%20days-E8631C?style=for-the-badge">
-  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%93%20Moon-39%25%20lit-5A3A7A?style=for-the-badge">
-  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-95%25-2F6A3A?style=for-the-badge">
+  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-319%20days-E8631C?style=for-the-badge">
+  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%93%20Moon-46%25%20lit-5A3A7A?style=for-the-badge">
+  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-66%25-2F6A3A?style=for-the-badge">
 </p>
 
-| 🔮 Haunting forecast for 2026-12-15 | |
+| 🔮 Haunting forecast for 2026-12-16 | |
 | --- | --- |
 | Moon | 🌓 First quarter |
-| Weather | 🌧️ Drizzle on the windowpanes |
-| Household cats | knocking things off shelves |
-| Candy supply | plentiful |
+| Weather | 💨 Howling chimney drafts |
+| Household cats | staring at nothing |
+| Candy supply | all raisins (tragic) |
 <!-- haunt:end -->
 
 <p align="center"><sub>☝️ refreshed every night at 00:13 UTC by <a href=".github/workflows/haunt-forecast.yml">a GitHub Action</a> — countdown, real moon phase, and a forecast no meteorologist would sign.</sub></p>
@@ -66,7 +66,7 @@
 > **Bogeyman's Trick book** 🕷️.
 
 <!-- tip:start -->
-> 🕯️ **Boo field tip of the day:** Dogs can smell you while you Fade. Cats can SEE you. Bring treats.
+> 🕯️ **Boo field tip of the day:** Motion-sensor skeletons only see you while you move. Freeze!
 <!-- tip:end -->
 
 ## 🎮 Play
