@@ -38,16 +38,16 @@
 
 <!-- haunt:start -->
 <p align="center">
-  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-313%20days-E8631C?style=for-the-badge">
-  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%94%20Moon-96%25%20lit-5A3A7A?style=for-the-badge">
-  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-73%25-2F6A3A?style=for-the-badge">
+  <img alt="Countdown to Halloween" src="https://img.shields.io/badge/%F0%9F%8E%83%20Halloween%20in-312%20days-E8631C?style=for-the-badge">
+  <img alt="Moon phase" src="https://img.shields.io/badge/%F0%9F%8C%95%20Moon-99%25%20lit-5A3A7A?style=for-the-badge">
+  <img alt="Spirit activity" src="https://img.shields.io/badge/%F0%9F%91%BB%20Spirit%20activity-45%25-2F6A3A?style=for-the-badge">
 </p>
 
-| 🔮 Haunting forecast for 2026-12-22 | |
+| 🔮 Haunting forecast for 2026-12-23 | |
 | --- | --- |
-| Moon | 🌔 Waxing gibbous |
-| Weather | 🌫️ Thick ground fog |
-| Household cats | very suspicious |
+| Moon | 🌕 FULL MOON — werewolves on duty, stick to the shadows |
+| Weather | 🌙 Clear and cold |
+| Household cats | staring at nothing |
 | Candy supply | hidden on top of the fridge |
 <!-- haunt:end -->
 
@@ -66,7 +66,7 @@
 > **Bogeyman's Trick book** 🕷️.
 
 <!-- tip:start -->
-> 🕯️ **Boo field tip of the day:** Thrown potions shatter loudly — a perfect distraction, and a mess someone must clean.
+> 🕯️ **Boo field tip of the day:** Rugs and carpets muffle your sheet-swishing. Kitchen tiles do not.
 <!-- tip:end -->
 
 ## 🎮 Play
