@@ -21,11 +21,11 @@
     "deploy:itch": "npm run build && butler push dist echoness/the-order-of-boo:html5"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/nunito": "^5.3.0",
-    "@fontsource/caveat": "^5.3.0",
-    "@fontsource/creepster": "^5.3.0",
-    "@fontsource/special-elite": "^5.3.0",
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/nunito": "^6.0.1",
+    "@fontsource/caveat": "^6.0.1",
+    "@fontsource/creepster": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0",
     "n8ao": "^2.1.0",
     "postprocessing": "^6.39.6",
     "three": "^0.187.0"
